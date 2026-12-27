@@ -1,0 +1,25 @@
+[project]
+name = "raised-wind-screens"
+version = "0.1.0.dev0"
+description = "DRAFT. Can a raised screen or aerofoil shelter people downwind? Open CFD study: code, data, article and explorer."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = ["numpy>=2.2", "scipy>=1.15", "matplotlib>=3.10", "gmsh>=4.13"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9", "markdown-it-py>=3", "typst>=0.13"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 400            # the simulation scripts are written in a dense, one-idea-per-line style
+[tool.ruff.lint]
+select = ["F", "E9", "B"]
+ignore = ["B905", "B007", "B023"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["sim", "tools"]

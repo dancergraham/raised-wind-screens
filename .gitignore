@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+/sim/runs
+/sim/runs3d
+/sim/runs_baseline
+/sim/finite.json
+/sim/table_*.json
+/dist/

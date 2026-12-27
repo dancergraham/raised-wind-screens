@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article: raised wind screens and foils as shelter (draft)</title><meta name="description" content="Draft article: method, results, validation and limits of a CFD study of raised wind screens."><meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<p class="draft"><strong>Draft 0.1.</strong> Simulation results that have not been peer reviewed or measured. Not for design use.</p>
+<nav aria-label="Main"><a href="index.html">Explainer</a><a href="article.html" aria-current="page">Article</a><a href="https://github.com/dancergraham/raised-wind-screens">Code and data</a></nav>
+<main class="article"><p><a href="article.pdf">Download as PDF</a></p><h1>Raised wind screens and foils as shelter: a simulation study</h1>
+<p><strong>Draft 0.1, 27 December 2026. Not peer reviewed.</strong> The simulations, analysis and text were produced by an AI agent (Claude Opus 5.6, in Claude Code) directed by the repository owner. The text has not yet had a line-by-line human check.</p>
+<h2>Abstract</h2>
+<p>A porous fence standing on the ground is a well-known way to shelter people from wind. Some sites cannot have one, because people or vehicles must pass. We used Reynolds-averaged simulations to ask whether a porous screen or a solid aerofoil raised above head height can shelter the area behind it, and what it does to the passage beneath. Neither does both jobs. A porous screen 2 m tall, 10 m long and raised 2.2 m cuts the mean wind 10 m behind its middle by 14%, but speeds up the passage by 8%. The same screen made endless gives no shelter at that distance. At 3.7 m headroom the 10 m screen makes the wind there 9% faster. A shallow foil does the opposite: it calms the passage by up to 15% for much less load, but gives little shelter behind, and we estimate that a short one gives almost none. The model overstates shelter behind a measured ground fence by about 5 points. We found no measurements for screens raised this high, so the raised-screen results are predictions to be tested.</p>
+<h2>1. Question and scope</h2>
+<p>Ground screens are taken as the default, being the cheapest and, as shown below, the most effective. A raised screen is of interest where the footprint must be minimal or nil: over a right of way, an emergency route, or a gap between two buildings.</p>
+<p>We ask three things of each design. How much does it slow the wind at pedestrian height behind it? How much does it speed up the wind in the passage beneath? What load does it put on its supports?</p>
+<p>All cases are in open, flat ground with the wind square to the screen. Many real sites are at the foot of tall buildings, where the flow comes down the face and round the corners. These results do not carry over to that case, which needs its own study.</p>
+<h2>2. Method</h2>
+<p><strong>Wind.</strong> A neutral atmospheric boundary layer with roughness length 0.01 m and 10 m/s at 10 m height.</p>
+<p><strong>Measure.</strong> Shelter is one minus the ratio of mean wind speed to its undisturbed value at the same place, averaged from 0.5 to 2 m above ground. We report it as a change in wind, so −14% is calmer and +8% is windier. The passage figure is the highest value of the same average directly beneath the screen. Loads are per metre of span in the reference wind. Moment is about the ground below the middle of the screen or foil.</p>
+<p><strong>Porous screens.</strong> The screen is a zone that removes momentum, with a pressure loss of 2.4 ρU². Loads come from the momentum removed.</p>
+<p><strong>Foils.</strong> These are meshed as solid bodies, with chords of 0.5 to 3 m. Most are NACA 4412 sections. We also ran NACA 0012 and 6412, a thin flat plate, and parabolic arches that are the same front to back.</p>
+<p><strong>Endless screens.</strong> We used OpenFOAM v2412 in two dimensions with the unsteady solver pimpleFoam and the RNG k-ε model [1]. Each run covers 30 s, and the last 15 s are averaged. The domain is 85 m long and 30 m high.</p>
+<p><strong>Finite screens.</strong> We used the steady solver simpleFoam in three dimensions on a hexahedral mesh, modelling half the screen with symmetry at mid-span and 30 m of clear air beyond the end.</p>
+<p><strong>Short foils.</strong> We have not meshed a foil in three dimensions. Instead its two-dimensional drag and lift were applied to the air as a body force. For an endless foil this gives only about 60% of the shelter found with the real shape at 10 m, so we use it only for the <em>difference</em> that free ends make, and add that to the real endless foil. For the 10 m foil we assumed a quarter of the lift is lost. Rows built this way are marked as estimates and are good to a few points at best.</p>
+<h2>3. Results</h2>
+<h3>3.1 Free ends help a porous screen and hurt a foil</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th style="text-align:right">Length</th>
+<th style="text-align:right">Passage</th>
+<th style="text-align:right">10 m behind middle</th>
+<th style="text-align:right">30 m behind middle</th>
+<th style="text-align:right">Drag, N/m</th>
+<th style="text-align:right">Moment, Nm/m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">+16%</td>
+<td style="text-align:right">+2%</td>
+<td style="text-align:right">−22%</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">351</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">40 m</td>
+<td style="text-align:right">+14%</td>
+<td style="text-align:right">−2%</td>
+<td style="text-align:right">−24%</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">342</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">20 m</td>
+<td style="text-align:right">+11%</td>
+<td style="text-align:right">−7%</td>
+<td style="text-align:right">−28%</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">334</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">10 m</td>
+<td style="text-align:right">+8%</td>
+<td style="text-align:right">−14%</td>
+<td style="text-align:right">−30%</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">329</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">5 m</td>
+<td style="text-align:right">+6%</td>
+<td style="text-align:right">−18%</td>
+<td style="text-align:right">−26%</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">329</td>
+</tr>
+<tr>
+<td>Porous, 3.7 m up</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">+17%</td>
+<td style="text-align:right">+19%</td>
+<td style="text-align:right">−1%</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">590</td>
+</tr>
+<tr>
+<td>Porous, 3.7 m up</td>
+<td style="text-align:right">20 m</td>
+<td style="text-align:right">+13%</td>
+<td style="text-align:right">+12%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">119</td>
+<td style="text-align:right">564</td>
+</tr>
+<tr>
+<td>Porous, 3.7 m up</td>
+<td style="text-align:right">10 m</td>
+<td style="text-align:right">+10%</td>
+<td style="text-align:right">+9%</td>
+<td style="text-align:right">−8%</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">556</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−65%</td>
+<td style="text-align:right">−39%</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">69</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">40 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−67%</td>
+<td style="text-align:right">−40%</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">66</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">20 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−71%</td>
+<td style="text-align:right">−42%</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">65</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">10 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−76%</td>
+<td style="text-align:right">−39%</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">64</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">5 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−75%</td>
+<td style="text-align:right">−27%</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">65</td>
+</tr>
+<tr>
+<td>Foil, 2.2 m up</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">−13%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">−9%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>Foil, 2.2 m up</td>
+<td style="text-align:right">20 m (estimate)</td>
+<td style="text-align:right">−12%</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>Foil, 2.2 m up</td>
+<td style="text-align:right">10 m (estimate)</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">−2%</td>
+<td style="text-align:right">+2%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">77</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 1.</strong> Change in mean wind, and loads, by length. Raised porous screens and ground fences are 2 m tall. The foil has a 2 m chord and is tilted 15° down. Endless porous rows use a 120 m domain height. Foil loads are the endless values, so they are upper bounds for the short foils.</p>
+<p><img src="fig-length.png" alt="Change in wind 10 m behind the middle of each design, by length. Only computed lengths are shown." /></p>
+<p>Under an endless raised screen, air is forced through the opening as a jet, which reaches pedestrian height just where shelter is wanted. When the screen is short, some of that air escapes round the ends instead. The jet weakens and shelter improves. This gain appears with a second turbulence model too: with k-ω SST [2] the wind 10 m behind goes from +7% endless to −11% at 10 m long.</p>
+<p>A foil turns air downwards, which makes lift. With free ends it trails a pair of vortices, as any wing does, and these bring faster air towards the ground. On our estimate a 10 m foil changes the wind 10 m behind its middle by −2%, and by +2% averaged over its length.</p>
+<h3>3.2 More headroom does not lift the fast air out of reach</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Headroom</th>
+<th style="text-align:right">Passage</th>
+<th style="text-align:right">10 m behind</th>
+<th style="text-align:right">30 m behind</th>
+<th style="text-align:right">Moment, Nm/m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.2 m</td>
+<td style="text-align:right">+18%</td>
+<td style="text-align:right">+3%</td>
+<td style="text-align:right">−18%</td>
+<td style="text-align:right">356</td>
+</tr>
+<tr>
+<td>3 m</td>
+<td style="text-align:right">+21%</td>
+<td style="text-align:right">+17%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">482</td>
+</tr>
+<tr>
+<td>3.7 m</td>
+<td style="text-align:right">+18%</td>
+<td style="text-align:right">+21%</td>
+<td style="text-align:right">+2%</td>
+<td style="text-align:right">597</td>
+</tr>
+<tr>
+<td>4.5 m</td>
+<td style="text-align:right">+17%</td>
+<td style="text-align:right">+22%</td>
+<td style="text-align:right">+7%</td>
+<td style="text-align:right">735</td>
+</tr>
+<tr>
+<td>5.5 m</td>
+<td style="text-align:right">+15%</td>
+<td style="text-align:right">+22%</td>
+<td style="text-align:right">+10%</td>
+<td style="text-align:right">916</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 2.</strong> Endless porous screens 2 m tall at different headrooms, 30 m domain height.</p>
+<p>The speed-up beneath the screen barely falls as it is raised, while the shelter further back disappears. We had expected that a taller screen in proportion to its gap would do better. It did not.</p>
+<p><img src="fields.png" alt="Mean wind speed relative to undisturbed, for a ground fence, the same screen raised to 2.2 m, and a foil tilted 15° down." /></p>
+<h3>3.3 A level, cambered foil works in both wind directions</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th style="text-align:right">Passage</th>
+<th style="text-align:right">Passage, wind reversed</th>
+<th style="text-align:right">10 m behind</th>
+<th style="text-align:right">Drag, N/m</th>
+<th style="text-align:right">Uplift, N/m</th>
+<th style="text-align:right">Moment, Nm/m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arch, 12% rise, level</td>
+<td style="text-align:right">−10%</td>
+<td style="text-align:right">same</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">74</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Arch, 8% rise, level</td>
+<td style="text-align:right">−7%</td>
+<td style="text-align:right">same</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>NACA 4412, level</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>NACA 4412, 8° down</td>
+<td style="text-align:right">−10%</td>
+<td style="text-align:right">+12%</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">43</td>
+</tr>
+<tr>
+<td>NACA 4412, 15° down</td>
+<td style="text-align:right">−13%</td>
+<td style="text-align:right">+17%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">122</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>NACA 6412, 15° down</td>
+<td style="text-align:right">−15%</td>
+<td style="text-align:right">not run</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">134</td>
+<td style="text-align:right">78</td>
+</tr>
+<tr>
+<td>NACA 0012, 15° down</td>
+<td style="text-align:right">−8%</td>
+<td style="text-align:right">not run</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">75</td>
+</tr>
+<tr>
+<td>Flat plate, 15° down</td>
+<td style="text-align:right">+3%</td>
+<td style="text-align:right">not run</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">62</td>
+<td style="text-align:right">72</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 3.</strong> Foil sections, 2 m chord, endless, 2.2 m headroom. Reversed-wind values marked &quot;same&quot; follow from symmetry and were not run.</p>
+<p>More camber calms the passage more. A thin flat plate at 15° speeds it up. A foil tilted down for one wind is tilted up for the opposite one, and then speeds up the passage by 10% to 17%. Mounting a cambered foil level avoids this. The arch with a 12% rise matches the NACA 4412 tilted 8° down, with similar drag and less uplift.</p>
+<p>For tilted foils much of the moment comes from uplift acting ahead of the post, and a post placed further forward would reduce it. A foil spanning between two walls has no ground moment, but its anchors must carry the uplift, and a light lifting span needs a flutter check. We have not simulated that case.</p>
+<h2>4. How far to trust the results</h2>
+<p><strong>Validation.</strong> The only close measurements we could use are for a porous fence on the ground.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">6</th>
+<th style="text-align:right">10</th>
+<th style="text-align:right">Mean error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measured</td>
+<td style="text-align:right">0.48</td>
+<td style="text-align:right">0.44</td>
+<td style="text-align:right">0.48</td>
+<td style="text-align:right">0.64</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>RNG k-ε (used here)</td>
+<td style="text-align:right">0.39</td>
+<td style="text-align:right">0.39</td>
+<td style="text-align:right">0.44</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">−0.05</td>
+</tr>
+<tr>
+<td>Realizable k-ε</td>
+<td style="text-align:right">0.39</td>
+<td style="text-align:right">0.39</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">0.63</td>
+<td style="text-align:right">−0.04</td>
+</tr>
+<tr>
+<td>Standard k-ε</td>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">0.51</td>
+<td style="text-align:right">0.59</td>
+<td style="text-align:right">0.72</td>
+<td style="text-align:right">+0.06</td>
+</tr>
+<tr>
+<td>k-ω SST</td>
+<td style="text-align:right">0.40</td>
+<td style="text-align:right">0.36</td>
+<td style="text-align:right">0.37</td>
+<td style="text-align:right">0.50</td>
+<td style="text-align:right">−0.10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 4.</strong> Wind speed relative to upwind behind a porous ground fence at half its height, by distance in fence heights. Measured values are Wilson's [3] as quoted by Peña et al. [4].</p>
+<p>The RNG model makes the wind too slow by 4 to 9 points. Realizable k-ε scores slightly better. RNG was kept because the main runs already used it and the gap is small. Shelter of 5% or less, which includes most foils at 10 m, is therefore not proven. The passage results have no measured counterpart at all.</p>
+<p><strong>Mesh and model.</strong> In two dimensions, shelter at 10 m changes by 3 points or less on a finer mesh or with k-ω SST. Both models rest on the same basic assumptions. The three-dimensional mesh reproduces the endless screen when the screen fills its width and leaves an empty domain undisturbed, but it has not been refined.</p>
+<p><strong>Domain height.</strong> A 30 m ceiling squeezes the flow over an endless screen. Raising it to 120 m adds up to 2 points of shelter within 10 m and up to 4 points at 30 to 40 m. A 240 m ceiling gives the same as 120 m. The order of the porous designs does not change. Foils were not retested, and all unsteady two-dimensional results here use 30 m.</p>
+<p><strong>Loads.</strong> Force coefficients of steep foils come out at 2.3 to 3.1. Tests of raised solid sign panels give 1.15 to 1.28 for wind square on [5]. Those panels have ends, but real loads would be well below ours. None of these are design loads.</p>
+<p><strong>Not covered.</strong> Oblique wind, gusts, buildings, and any structural or comfort assessment.</p>
+<h2>5. Corrections made along the way</h2>
+<p>We record these because they changed the conclusions.</p>
+<ul>
+<li>An early version claimed that shallow foils reduce gusts by 12 to 13%. The effect came entirely from the turbulence model and not from resolved motion, so the claim was withdrawn.</li>
+<li>An early version said a short foil makes the area behind it clearly windier. The simplified model overstated the effect. The corrected estimate is close to neutral behind the middle at 10 m.</li>
+<li>The 30 m ceiling was found when a second AI agent reviewed the set-up, and is corrected in the endless porous rows of the first table.</li>
+</ul>
+<h2>6. What would test this best</h2>
+<ol>
+<li>Wind tunnel or field measurements beneath and behind a porous screen raised by about its own height, at two or more lengths.</li>
+<li>A level, cambered foil meshed fully in three dimensions, both free-standing and between two walls.</li>
+<li>Oblique wind, and large-eddy simulation with realistic inflow for gusts.</li>
+</ol>
+<h2>Data and code</h2>
+<p>Everything needed to check or repeat this study is in the <a href="https://github.com/dancergraham/raised-wind-screens">repository</a>: code, a pinned environment, tidy data and, attached to the release, the raw solver results. Tables and quoted case values in this article are filled in from the data files when it is built.</p>
+<h2>References</h2>
+<ol>
+<li>Yakhot, V., Orszag, S. A., Thangam, S., Gatski, T. B., Speziale, C. G. (1992). Development of turbulence models for shear flows by a double expansion technique. <em>Physics of Fluids A</em> 4, 1510–1520. <a href="https://doi.org/10.1063/1.858424">doi:10.1063/1.858424</a>. Cited as the origin of the model.</li>
+<li>Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. <em>AIAA Journal</em> 32, 1598–1605. <a href="https://doi.org/10.2514/3.12149">doi:10.2514/3.12149</a>. Cited as the origin of the model.</li>
+<li>Wilson, J. D. (2004). Oblique, stratified winds about a shelter fence. Part I: Measurements. <em>Journal of Applied Meteorology</em> 43, 1149–1167. <a href="https://doi.org/10.1175/1520-0450(2004)043%3C1149:oswaas%3E2.0.co;2">doi:10.1175/1520-0450(2004)043&lt;1149:oswaas&gt;2.0.co;2</a>. Not read directly; values as quoted by Peña et al. (2016), p. 113.</li>
+<li>Peña, A., Bechmann, A., Conti, D., Angelou, N. (2016). The fence experiment – full-scale lidar-based shelter observations. <em>Wind Energy Science</em> 1, 101–114. <a href="https://doi.org/10.5194/wes-1-101-2016">doi:10.5194/wes-1-101-2016</a>.</li>
+<li>Meyer, D., Zisis, I., Hajra, B., Gan Chowdhury, A., Irwin, P. (2017). An experimental study on the wind-induced response of variable message signs. <em>Frontiers in Built Environment</em> 3, 66. <a href="https://doi.org/10.3389/fbuil.2017.00066">doi:10.3389/fbuil.2017.00066</a>.</li>
+</ol>
+</main>
+<footer><p>Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Simulations, analysis and text were produced by an AI agent (Claude Opus 5.6) directed by the repository owner. <a href="https://github.com/dancergraham/raised-wind-screens/issues">Report an error</a>.</p></footer>
+
+</body></html>

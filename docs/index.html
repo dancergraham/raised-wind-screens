@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a raised screen shelter people downwind? (draft)</title><meta name="description" content="An open simulation study of raised porous screens and aerofoils as wind shelter, with data to explore."><meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<p class="draft"><strong>Draft 0.1.</strong> Simulation results that have not been peer reviewed or measured. Not for design use.</p>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Explainer</a><a href="article.html">Article</a><a href="https://github.com/dancergraham/raised-wind-screens">Code and data</a></nav>
+<header><div class="w"><h1>Can a raised screen shelter people downwind?</h1>
+<p><strong>Use a porous fence on the ground wherever one can stand.</strong> Where the ground must stay clear, a short porous screen about 2.2 m up shelters the area behind it but speeds up the passage beneath. A foil does the opposite: it calms the passage and does little for the area behind.</p></div></header>
+<main>
+<section><div class="w"><h2>See where the wind goes</h2>
+<p>Each picture is a side view with wind from the left. Blue air is slower than it would be with nothing there, orange air is faster. Pick two designs to compare, and point at the picture to read a value.</p>
+<div class="ctl"><label>First design<select id="f0"></select></label><label>Second design<select id="f1"></select></label></div>
+<div class="scale"><span>calm</span><i id="ramp"></i><span>twice as fast</span></div>
+<div id="fields"></div>
+<p class="s">Endless screens in open ground, wind of 10 m/s at 10 m height. Heights are drawn at twice the scale of distances. The dashed line marks 2 m, about head height.</p></div></section>
+<section class="wash"><div class="w"><h2>Free ends help a porous screen and hurt a foil</h2>
+<p>Under a long raised screen the air is squeezed through the opening as a jet. A short one lets some of it escape round the ends, so shelter improves. A foil turns air downwards, and with free ends it trails vortices like any wing, which bring faster air to the ground.</p>
+<div class="ctl"><label>Where<select id="lx"><option value="5">5 m behind</option><option value="10" selected>10 m behind</option><option value="15">15 m behind</option><option value="30">30 m behind</option><option value="under">In the passage beneath</option></select></label><label>Across the length<select id="lp"><option value="middle">Behind the middle</option><option value="whole length">Average over the length</option></select></label></div>
+<div class="key" id="lkey"></div><div class="plot" id="len"></div>
+<details><summary>Show the numbers</summary><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th style="text-align:right">Length</th>
+<th style="text-align:right">Passage</th>
+<th style="text-align:right">10 m behind middle</th>
+<th style="text-align:right">30 m behind middle</th>
+<th style="text-align:right">Drag, N/m</th>
+<th style="text-align:right">Moment, Nm/m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">+16%</td>
+<td style="text-align:right">+2%</td>
+<td style="text-align:right">−22%</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">351</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">40 m</td>
+<td style="text-align:right">+14%</td>
+<td style="text-align:right">−2%</td>
+<td style="text-align:right">−24%</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">342</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">20 m</td>
+<td style="text-align:right">+11%</td>
+<td style="text-align:right">−7%</td>
+<td style="text-align:right">−28%</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">334</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">10 m</td>
+<td style="text-align:right">+8%</td>
+<td style="text-align:right">−14%</td>
+<td style="text-align:right">−30%</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">329</td>
+</tr>
+<tr>
+<td>Porous, 2.2 m up</td>
+<td style="text-align:right">5 m</td>
+<td style="text-align:right">+6%</td>
+<td style="text-align:right">−18%</td>
+<td style="text-align:right">−26%</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">329</td>
+</tr>
+<tr>
+<td>Porous, 3.7 m up</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">+17%</td>
+<td style="text-align:right">+19%</td>
+<td style="text-align:right">−1%</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">590</td>
+</tr>
+<tr>
+<td>Porous, 3.7 m up</td>
+<td style="text-align:right">20 m</td>
+<td style="text-align:right">+13%</td>
+<td style="text-align:right">+12%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">119</td>
+<td style="text-align:right">564</td>
+</tr>
+<tr>
+<td>Porous, 3.7 m up</td>
+<td style="text-align:right">10 m</td>
+<td style="text-align:right">+10%</td>
+<td style="text-align:right">+9%</td>
+<td style="text-align:right">−8%</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">556</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−65%</td>
+<td style="text-align:right">−39%</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">69</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">40 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−67%</td>
+<td style="text-align:right">−40%</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">66</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">20 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−71%</td>
+<td style="text-align:right">−42%</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">65</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">10 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−76%</td>
+<td style="text-align:right">−39%</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">64</td>
+</tr>
+<tr>
+<td>Fence on the ground</td>
+<td style="text-align:right">5 m</td>
+<td style="text-align:right">blocked</td>
+<td style="text-align:right">−75%</td>
+<td style="text-align:right">−27%</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">65</td>
+</tr>
+<tr>
+<td>Foil, 2.2 m up</td>
+<td style="text-align:right">endless</td>
+<td style="text-align:right">−13%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">−9%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>Foil, 2.2 m up</td>
+<td style="text-align:right">20 m (estimate)</td>
+<td style="text-align:right">−12%</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>Foil, 2.2 m up</td>
+<td style="text-align:right">10 m (estimate)</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">−2%</td>
+<td style="text-align:right">+2%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">77</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p class="s">Only lengths that were computed are shown. The short foils are estimates from a simplified model, good to a few points at best.</p></div></section>
+<section><div class="w"><h2>Trade shelter against load</h2>
+<p>Every endless design in the main set, 78 in all. Lower is calmer. The best design would sit at the bottom left.</p>
+<div class="ctl"><label>Up the side<select id="ey"><option value="shelter_5m">Wind 5 m behind</option><option value="shelter_10m" selected>Wind 10 m behind</option><option value="shelter_15m">Wind 15 m behind</option><option value="shelter_30m">Wind 30 m behind</option><option value="speedup_under">Wind in the passage</option></select></label>
+<label>Along the bottom<select id="ex"><option value="moment_Nm_per_m">Overturning moment</option><option value="drag_N_per_m">Drag</option><option value="speedup_under">Wind in the passage</option></select></label>
+<label>Design<select id="ef"><option value="">All</option><option value="foil">Raised foils</option><option value="raised porous screen">Raised porous screens</option><option value="ground fence">Ground fences</option></select></label>
+<label>Headroom<select id="eh"><option value="">Any</option></select></label></div>
+<div class="key" id="ekey"></div><div class="plot" id="exp"></div>
+<details><summary>Show the numbers</summary><div class="scroll" tabindex="0" id="etab"></div></details>
+<p class="s">Loads are per metre of span in a 10 m/s wind. They are averages, not design loads, and those of steep foils are known to be too high.</p></div></section>
+<section class="wash"><div class="w"><h2>A curved foil mounted level works in both wind directions</h2>
+<p>A foil tilted down for one wind is tilted up for the opposite one, and then speeds up the passage by 10% to 17%. Mounted level, a curved foil calms the passage whichever way the wind blows, and more curve does more.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th style="text-align:right">Passage</th>
+<th style="text-align:right">Passage, wind reversed</th>
+<th style="text-align:right">10 m behind</th>
+<th style="text-align:right">Drag, N/m</th>
+<th style="text-align:right">Uplift, N/m</th>
+<th style="text-align:right">Moment, Nm/m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arch, 12% rise, level</td>
+<td style="text-align:right">−10%</td>
+<td style="text-align:right">same</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">74</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Arch, 8% rise, level</td>
+<td style="text-align:right">−7%</td>
+<td style="text-align:right">same</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>NACA 4412, level</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>NACA 4412, 8° down</td>
+<td style="text-align:right">−10%</td>
+<td style="text-align:right">+12%</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">43</td>
+</tr>
+<tr>
+<td>NACA 4412, 15° down</td>
+<td style="text-align:right">−13%</td>
+<td style="text-align:right">+17%</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">122</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>NACA 6412, 15° down</td>
+<td style="text-align:right">−15%</td>
+<td style="text-align:right">not run</td>
+<td style="text-align:right">−6%</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">134</td>
+<td style="text-align:right">78</td>
+</tr>
+<tr>
+<td>NACA 0012, 15° down</td>
+<td style="text-align:right">−8%</td>
+<td style="text-align:right">not run</td>
+<td style="text-align:right">−5%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">75</td>
+</tr>
+<tr>
+<td>Flat plate, 15° down</td>
+<td style="text-align:right">+3%</td>
+<td style="text-align:right">not run</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">62</td>
+<td style="text-align:right">72</td>
+</tr>
+</tbody>
+</table></div>
+
+<p class="s">Endless foils, 2 m chord, 2.2 m headroom. An arch is the same front to back, so reversed wind gives the same result.</p></div></section>
+<section><div class="w"><h2>How far to trust this</h2>
+<ul><li><strong>The model flatters shelter by about 5 points.</strong> That is its average error against four measured points behind a ground fence. Gains of 5% or less are not proven.</li>
+<li><strong>Raised screens have not been measured.</strong> We found no tests of a screen raised by half to twice its own height, so those results are predictions.</li>
+<li><strong>The mesh matters little.</strong> In 2D, a finer mesh or a second turbulence model moves shelter at 10 m by 3 points or less. The 3D mesh has not been refined.</li>
+<li><strong>Much is left out.</strong> Oblique wind, gusts and tall buildings are not covered. The foot of a tower needs its own study.</li></ul>
+<p>The <a href="article.html">article</a> gives the method, the validation and the corrections made along the way. The <a href="https://github.com/dancergraham/raised-wind-screens">repository</a> has the code, the data and instructions to run it yourself. If you have measurements of a raised screen, please <a href="https://github.com/dancergraham/raised-wind-screens/issues">open an issue</a>.</p></div></section>
+</main>
+
+<footer><p>Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Simulations, analysis and text were produced by an AI agent (Claude Opus 5.6) directed by the repository owner. <a href="https://github.com/dancergraham/raised-wind-screens/issues">Report an error</a>.</p></footer>
+<script src="data/cases.js"></script><script src="data/fields.js"></script><script src="assets/widgets.js"></script>
+</body></html>

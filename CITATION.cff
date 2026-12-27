@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Draft. If you use this, please cite the version you used and say that it is a draft."
+title: "Raised wind screens and foils as shelter: a simulation study (draft)"
+type: dataset
+authors:
+  - alias: dancergraham
+    name: dancergraham
+version: 0.1.0-draft
+date-released: "2026-12-27"
+license: [CC-BY-4.0, MIT]
+repository-code: "https://github.com/dancergraham/raised-wind-screens"
+url: "https://dancergraham.github.io/raised-wind-screens/"
+keywords: [wind engineering, windbreak, shelter, pedestrian wind, CFD, OpenFOAM]
