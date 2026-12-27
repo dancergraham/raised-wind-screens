@@ -1,4 +1,4 @@
-"""Run three real cases from scratch and compare them with the shared data. About 10 minutes on 4 cores.
+"""Run three real cases from scratch and compare them with the shared data. Two minutes on a 14-core laptop, longer on fewer cores.
 Refuses to run where results already exist, because finished cases are skipped and the check would prove nothing."""
 import csv, os, sys, time
 from multiprocessing import Pool
@@ -25,5 +25,5 @@ if __name__ == "__main__":
         else: assert np.isnan(o["drag"]), "a foil case must not report a screen load"
     for n, d in got.items():
         for k, v in d.items():
-            r = float(ref[n][k]); tol = .02 if "drag" not in k else .03*abs(r); ok = abs(v-r) <= tol; bad += not ok; print(f"{n:22s} {k:14s} shared {r:8.3f}  rerun {v:8.3f}  {'ok' if ok else 'DIFFERENT'}")
+            r = float(ref[n][k]); tol = .02 if "drag" not in k else .03*abs(r); ok = abs(v-r) <= tol; bad += not ok; print(f"{n:22s} {k:14s} shared {r:9.4f}  rerun {v:9.4f}  {'ok' if ok else 'DIFFERENT'}")
     print(round(time.time()-t), "s"); sys.exit(bool(bad))

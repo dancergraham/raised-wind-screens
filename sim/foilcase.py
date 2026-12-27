@@ -8,7 +8,7 @@ Angle convention:  angle > 0 : rear edge higher, wind deflected UP   (downforce)
 The foil is a cambered NACA 4412, always mounted so that its camber helps the
 deflection it is meant to give (mirrored for angle > 0; at 0 'camber' decides).
 """
-import os, re, subprocess, math, shutil
+import glob, hashlib, os, re, subprocess, math, shutil
 import numpy as np
 
 UREF, ZREF, Z0, KAPPA, CMU, NU = 10.0, 10.0, 0.01, 0.41, 0.09, 1.5e-5
@@ -212,6 +212,22 @@ PIMPLE { nOuterCorrectors 2; nCorrectors 1; nNonOrthogonalCorrectors 0; consiste
 relaxationFactors { equations { ".*" 1; } }""")
 
 
+HOST_FILES = ("0/U", "0/p", "0/k", "0/omega", "0/epsilon", "0/nut", "system/*", "constant/*Properties", "constant/fvOptions", "constant/polyMesh/boundary", "m.msh")
+def sync_to_container(box, work, d):
+    """Docker's file sharing sometimes keeps showing the container an old copy of a file rewritten on the host
+    (seen on Docker Desktop for Mac with a newly created folder). Compare checksums, copy any stale file in
+    directly, and refuse to go on if the container still disagrees, so no solver starts from stale input."""
+    files = [os.path.relpath(f, d) for g in HOST_FILES for f in glob.glob(f"{d}/{g}") if os.path.isfile(f)]
+    sums = "".join(f"{hashlib.md5(open(f'{d}/{f}', 'rb').read()).hexdigest()}  {f}\n" for f in files).encode()
+    inside = lambda *c, data: subprocess.run(["docker", "exec", "-i", "-w", work, box, *c], input=data, capture_output=True)
+    stale = lambda: [l.rsplit(": ", 1)[0] for l in inside("md5sum", "-c", "--quiet", data=sums).stdout.decode().splitlines()]
+    if not files: return
+    old = stale()
+    for f in old: inside("sh", "-c", 'cat > "$1.new" && mv "$1.new" "$1"', "sh", f, data=open(f"{d}/{f}", "rb").read())
+    if old: print(f"{d}: container had stale {', '.join(old)}; copied in", flush=True)
+    if inside("md5sum", "-c", "--status", data=sums).returncode: raise RuntimeError(f"container {box} does not see the current files in {d}")
+
+
 def sh(cmd, d, log):
     """Run an OpenFOAM command in case directory d. Three ways to find OpenFOAM:
     already on PATH; FOAM_ACTIVATE='source .../etc/bashrc'; or FOAM_DOCKER=<container> with
@@ -221,7 +237,8 @@ def sh(cmd, d, log):
     argv = ["bash", "-c", line]
     if box:
         here = os.path.dirname(os.path.abspath(__file__))
-        argv = ["docker", "exec", "-w", "/work/" + os.path.relpath(os.path.abspath(d), here), box] + argv
+        work = "/work/" + os.path.relpath(os.path.abspath(d), here); sync_to_container(box, work, d)
+        argv = ["docker", "exec", "-w", work, box] + argv
     with open(f"{d}/{log}", "w") as f:
         r = subprocess.run(argv, cwd=d, stdout=f, stderr=subprocess.STDOUT)
     if r.returncode: raise RuntimeError(f"{cmd} failed in {d}, see {log}")
